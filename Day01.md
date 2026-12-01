@@ -12,28 +12,28 @@ input are all below 1000.
 ```c
 void solve1()
 {
-	int count[1000];
-	for (int i = 0; i < 1000; i++)
-		count[i] = 0;
-	
-	for (int i = 0; i < n; i++)
-	{
-		char *s = d[i];
-		int nr = parse_number(&s);
-		count[nr]++;
-	}
-	
-	int highest = 0;
-	for (int i = 0; i < n; i++)
-		if (count[i] > highest)
-			highest = count[i];
-			
-	long result = 1;
-	for (int i = 0; i < n; i++)
-		if (count[i] == highest)
-			result *= i;
-	
-	printf("%ld\n", result);
+    int count[1000];
+    for (int i = 0; i < 1000; i++)
+        count[i] = 0;
+    
+    for (int i = 0; i < n; i++)
+    {
+        char *s = d[i];
+        int nr = parse_number(&s);
+        count[nr]++;
+    }
+    
+    int highest = 0;
+    for (int i = 0; i < n; i++)
+        if (count[i] > highest)
+            highest = count[i];
+            
+    long result = 1;
+    for (int i = 0; i < n; i++)
+        if (count[i] == highest)
+            result *= i;
+    
+    printf("%ld\n", result);
 }
 ```
 
@@ -43,29 +43,29 @@ decided to add some debugging information.
 ```c
 void solve1()
 {
-	int count[1000];
-	for (int i = 0; i < 1000; i++)
-		count[i] = 0;
-	
-	for (int i = 0; i < n; i++)
-	{
-		char *s = d[i];
-		int nr = parse_number(&s);
-		printf("%d ", nr);
-		count[nr]++;
-	}
-	
-	int highest = 0;
-	for (int i = 0; i < n; i++)
-		if (count[i] > highest)
-			highest = count[i];
-	printf("highest = %d\n", highest);		
-	long result = 1;
-	for (int i = 0; i < n; i++)
-		if (count[i] == highest)
-			result *= i;
-	
-	printf("%ld\n", result);
+    int count[1000];
+    for (int i = 0; i < 1000; i++)
+        count[i] = 0;
+    
+    for (int i = 0; i < n; i++)
+    {
+        char *s = d[i];
+        int nr = parse_number(&s);
+        printf("%d ", nr);
+        count[nr]++;
+    }
+    
+    int highest = 0;
+    for (int i = 0; i < n; i++)
+        if (count[i] > highest)
+            highest = count[i];
+    printf("highest = %d\n", highest);        
+    long result = 1;
+    for (int i = 0; i < n; i++)
+        if (count[i] == highest)
+            result *= i;
+    
+    printf("%ld\n", result);
 }
 ```
 
@@ -75,29 +75,29 @@ should have been 1000.
 ```c
 void solve1()
 {
-	int count[1000];
-	for (int i = 0; i < 1000; i++)
-		count[i] = 0;
-	
-	for (int i = 0; i < n; i++)
-	{
-		char *s = d[i];
-		int nr = parse_number(&s);
-		printf("%d ", nr);
-		count[nr]++;
-	}
-	
-	int highest = 0;
-	for (int i = 0; i < 1000; i++)
-		if (count[i] > highest)
-			highest = count[i];
-	printf("highest = %d\n", highest);		
-	long result = 1;
-	for (int i = 0; i < 1000; i++)
-		if (count[i] == highest)
-			result *= i;
-	
-	printf("%ld\n", result);
+    int count[1000];
+    for (int i = 0; i < 1000; i++)
+        count[i] = 0;
+    
+    for (int i = 0; i < n; i++)
+    {
+        char *s = d[i];
+        int nr = parse_number(&s);
+        printf("%d ", nr);
+        count[nr]++;
+    }
+    
+    int highest = 0;
+    for (int i = 0; i < 1000; i++)
+        if (count[i] > highest)
+            highest = count[i];
+    printf("highest = %d\n", highest);        
+    long result = 1;
+    for (int i = 0; i < 1000; i++)
+        if (count[i] == highest)
+            result *= i;
+    
+    printf("%ld\n", result);
 }
 ```
 
@@ -108,52 +108,52 @@ frequence, but in the text it says 'most common'.
 ```c
 void solve1()
 {
-	int count[1000];
-	for (int i = 0; i < 1000; i++)
-		count[i] = 0;
-	
-	for (int i = 0; i < n; i++)
-	{
-		char *s = d[i];
-		int nr = parse_number(&s);
-		printf("%d ", nr);
-		count[nr]++;
-	}
+    int count[1000];
+    for (int i = 0; i < 1000; i++)
+        count[i] = 0;
+    
+    for (int i = 0; i < n; i++)
+    {
+        char *s = d[i];
+        int nr = parse_number(&s);
+        printf("%d ", nr);
+        count[nr]++;
+    }
 
-	long highest[3];
-	long highest_i[3];
-	int nr = 0;
-	for (int i = 0; i < 1000; i++)
-	{
-		int c = count[i];
-		int hi = i;
-		for (int j = 0; j < nr; j++)
-			if (c > highest[j])
-			{
-				int h = highest[j];
-				highest[j] = c;
-				c = h;
-				h = highest_i[j];
-				highest_i[j] = hi;
-				hi = h;
-				
-			}
-		if (nr < 3)
-		{
-			highest[nr] = c;
-			highest_i[nr] = hi;
-			nr++;
-		}
-	}
+    long highest[3];
+    long highest_i[3];
+    int nr = 0;
+    for (int i = 0; i < 1000; i++)
+    {
+        int c = count[i];
+        int hi = i;
+        for (int j = 0; j < nr; j++)
+            if (c > highest[j])
+            {
+                int h = highest[j];
+                highest[j] = c;
+                c = h;
+                h = highest_i[j];
+                highest_i[j] = hi;
+                hi = h;
+                
+            }
+        if (nr < 3)
+        {
+            highest[nr] = c;
+            highest_i[nr] = hi;
+            nr++;
+        }
+    }
 
-	long result = 1;
-	for (int i = 0; i < nr; i++)
-	{
-		printf("%ld: %ld ", highest_i[i], highest[i]);
-		result *= highest_i[i];
-	}
-		
-	printf("%ld\n", result);
+    long result = 1;
+    for (int i = 0; i < nr; i++)
+    {
+        printf("%ld: %ld ", highest_i[i], highest[i]);
+        result *= highest_i[i];
+    }
+        
+    printf("%ld\n", result);
 }
 ```
 
@@ -170,54 +170,54 @@ are zero.
 ```c
 void solve2()
 {
-	int count[1000];
-	for (int i = 0; i < 1000; i++)
-		count[i] = 0;
-	
-	for (int i = 0; i < n; i++)
-	{
-		char *s = d[i];
-		int nr = parse_number(&s);
-		count[nr]++;
-	}
+    int count[1000];
+    for (int i = 0; i < 1000; i++)
+        count[i] = 0;
+    
+    for (int i = 0; i < n; i++)
+    {
+        char *s = d[i];
+        int nr = parse_number(&s);
+        count[nr]++;
+    }
 
-	long lowest[3];
-	long lowest_i[3];
-	int nr = 0;
-	for (int i = 0; i < 1000; i++)
-	{
-		int c = count[i];
-		if (c != 0)
-		{
-			int hi = i;
-			for (int j = 0; j < nr; j++)
-				if (c < lowest[j])
-				{
-					int h = lowest[j];
-					lowest[j] = c;
-					c = h;
-					h = lowest_i[j];
-					lowest_i[j] = hi;
-					hi = h;
-					
-				}
-			if (nr < 3)
-			{
-				lowest[nr] = c;
-				lowest_i[nr] = hi;
-				nr++;
-			}
-		}
-	}
+    long lowest[3];
+    long lowest_i[3];
+    int nr = 0;
+    for (int i = 0; i < 1000; i++)
+    {
+        int c = count[i];
+        if (c != 0)
+        {
+            int hi = i;
+            for (int j = 0; j < nr; j++)
+                if (c < lowest[j])
+                {
+                    int h = lowest[j];
+                    lowest[j] = c;
+                    c = h;
+                    h = lowest_i[j];
+                    lowest_i[j] = hi;
+                    hi = h;
+                    
+                }
+            if (nr < 3)
+            {
+                lowest[nr] = c;
+                lowest_i[nr] = hi;
+                nr++;
+            }
+        }
+    }
 
-	long result = 1;
-	for (int i = 0; i < nr; i++)
-	{
-		printf("%ld: %ld ", lowest_i[i], lowest[i]);
-		result *= lowest_i[i];
-	}
-		
-	printf("%ld\n", result);
+    long result = 1;
+    for (int i = 0; i < nr; i++)
+    {
+        printf("%ld: %ld ", lowest_i[i], lowest[i]);
+        result *= lowest_i[i];
+    }
+        
+    printf("%ld\n", result);
 }
 
 ```
