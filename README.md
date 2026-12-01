@@ -18,6 +18,16 @@ standard definitions including the main program which reads the input into
 an array of strings (in `d`) with the number of lines (in `n`) and the length of the
 longest line (in `m`). See [`Std.md`](Std.md).
 
+### Tuesday, December 1, 2026
+
+I had set my alarm at 5:40. Around 5:45, I was sitting behind my laptop
+making myself familiar with everything again. The first puzzle was quite
+a bit harder than what I remember from previous contests. Took me a bit
+longer and many tries to solve both parts of the puzzle. At 6:41, there
+were only 249 people having solved both puzzles. The numbers seems a bit
+lower than previous years. (I forgot to look when I finished not remembering
+where I got the numbers from.)
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -25,6 +35,7 @@ page after I finished both parts. This gives some idea of my global ranking.
 
 ```
 Day   -Part 1-   -Part 2-   -Gold-  -Silver-
+  1   00:19:40   00:23:15     249      4102    (at 6:41)
 
 ```
  
