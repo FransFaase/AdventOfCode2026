@@ -1,4 +1,4 @@
-# Day 1 of Advent of Code 2025
+# Day 1 of Advent of Code 2026
 
 The code below makes use of [a standard library](Std.md), which
 also contains the `main` function that reads the input in the global variable `d`
