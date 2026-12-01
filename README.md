@@ -28,6 +28,8 @@ were only 249 people having solved both puzzles. The numbers seems a bit
 lower than previous years. (I forgot to look when I finished not remembering
 where I got the numbers from.)
 
+See further [Day 1](Day01.md) and [day01.c](day01.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
