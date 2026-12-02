@@ -101,6 +101,72 @@ void solve2()
 }
 ```
 
+### Extra puzzle
+
+For a moment, I was afraid that the second puzzle was going to be to find the
+largest distance for all premutations of 'rvbgyo'.
+
+```c
+
+int max = 0;
+char max_perm[7];
+int min = 10000;
+char min_perm[7];
+
+void solve2()
+{
+	...
+	
+	char perm[7] = "rvbgyo";
+	permutations(perm, 0);
+
+	printf("\n%s %d\n", min_perm, min);	
+	printf("%s %d\n", max_perm, max);	
+}
+
+void permutations(char *perm, int s)
+{
+	if (s == 5)
+	{
+		long pos = 0;
+		
+		for (char *s = d[0]; *s != '\0'; s++)
+		{
+			pos++;
+			while (perm[pos % 6] != *s)
+				pos++;
+		}
+			
+		printf("%s %ld\n", perm, pos);
+		if (pos > max)
+		{
+			max = pos;
+			strcpy(max_perm, perm);
+		}
+		if (pos < min)
+		{
+			min = pos;
+			strcpy(min_perm, perm);
+		}
+	}
+	else
+	{
+		char h1 = perm[s];
+		for (int i = s + 1; i < 6; i++)
+		{
+			char h2 = perm[i];
+			perm[s] = h2;
+			perm[i] = h1;
+			
+			permutations(perm, s + 1);
+			
+			perm[i] = h2;
+		}
+		perm[s] = h1;
+	}
+}
+
+```
 ### Executing this page
 
 The command to process this markdown file, is:

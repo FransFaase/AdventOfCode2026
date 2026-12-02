@@ -39,11 +39,16 @@ char **d;
 int n;
 int m;
 bool use_sample =FALSE ;
+#line 111 "Day02.md"
+int max =0 ;
+char max_perm[7];
+int min =10000 ;
+char min_perm[7];
 
 // *** function forward declarations ***
 
 
-
+#line 32 "Std.md"
 void read_input(const char *day);
 #line 82 "Std.md"
 char dd(int i, int j);
@@ -68,6 +73,8 @@ char *copy_str(char *s);
 void solve1();
 #line 89 "Day02.md"
 void solve2();
+#line 127 "Day02.md"
+void permutations(char *perm, int s);
 
 // *** functions ***
 
@@ -206,6 +213,53 @@ void solve2()
                 pos += 6 - (i - last);
                 last = i;}
 
-    printf("%ld\n", pos);}
+    printf("%ld\n", pos);
+#line 120 "Day02.md"
+    char perm[7] ="rvbgyo" ;
+    permutations(perm, 0);
+
+    printf("\n%s %d\n", min_perm, min);
+    printf("%s %d\n", max_perm, max);}
+
+
+void permutations(char *perm, int s)
+{
+    if( s == 5)
+    {
+        long pos =0 ;
+
+        for( char *s = d[0]; *s != '\0'; s++)
+        {
+            pos++;
+            while( perm[pos % 6] != *s)
+                pos++;}
+
+
+        printf("%s %ld\n", perm, pos);
+        if( pos > max)
+        {
+            max = pos;
+            strcpy(max_perm, perm);}
+
+        if( pos < min)
+        {
+            min = pos;
+            strcpy(min_perm, perm);}}
+
+
+    else{
+
+        char h1 = perm[s];
+        for( int i = s+  1; i < 6; i++)
+        {
+            char h2 = perm[i];
+            perm[s] = h2;
+            perm[i] = h1;
+
+            permutations(perm, s + 1);
+
+            perm[i] = h2;}
+
+        perm[s] = h1;}}
 
 // *** others ***
