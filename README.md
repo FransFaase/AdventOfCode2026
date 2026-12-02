@@ -30,6 +30,15 @@ where I got the numbers from.)
 
 See further [Day 1](Day01.md) and [day01.c](day01.c).
 
+### Wednesday, December 2, 2026
+
+I had set my alarm at 5:40 and started at 6:00 with the puzzle. The first
+part, I finished in one try. The second in two tries. I had used a `=` operator
+where I should have used an `=+` operator. I also spend some time finding a
+'shorter' solution for the second puzzle.
+
+See further [Day 2](Day02.md) and [day02.c](day02.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -37,7 +46,8 @@ page after I finished both parts. This gives some idea of my global ranking.
 
 ```
 Day   -Part 1-   -Part 2-   -Gold-  -Silver-
-  1   00:19:40   00:23:15     249      4102    (at 6:41)
+  1   00:19:40   00:23:15     4102       249    (at 6:41)
+  2   00:07:54   00:29:29     1844      1721
 
 ```
  
