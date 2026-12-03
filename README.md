@@ -39,6 +39,19 @@ where I should have used an `=+` operator. I also spend some time finding a
 
 See further [Day 2](Day02.md) and [day02.c](day02.c).
 
+### Thursday, December 3, 2026
+
+I had set my alarm at 5:40 and started at 6:00 with the puzzle. The first
+part, took me several tries and some debugging, because my initial solution
+counted rectangles instead of sequares. For the second part, I did some
+drawing on paper to get everything right. I made use of the library function
+`dd`, which returns space of positions outside of the input, to avoid having
+to write some conditions. I also struggled a bit with the fact that because
+MarkDownC make use of a back-tracking parser was reporting a syntax error at
+an earlier location than the actual location of the syntax error.
+
+See further [Day 3](Day03.md) and [day03.c](day03.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -48,6 +61,7 @@ page after I finished both parts. This gives some idea of my global ranking.
 Day   -Part 1-   -Part 2-   -Gold-  -Silver-
   1   00:19:40   00:23:15     4102       249    (at 6:41)
   2   00:07:54   00:29:29     1844      1721
+  3   00:20:23   00:43:48     1813      2207
 
 ```
  
