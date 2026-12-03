@@ -8,17 +8,17 @@ and than calls the function `solve1` and `solve2`.
 ```c
 void solve1()
 {
-	const char *p = "roygbv";
-	long pos = 0;
-	
-	for (char *s = d[0]; *s != '\0'; s++)
-	{
-		pos++;
-		while (p[pos % 6] != *s)
-			pos++;
-	}
-		
-	printf("%ld\n", pos);
+    const char *p = "roygbv";
+    long pos = 0;
+    
+    for (char *s = d[0]; *s != '\0'; s++)
+    {
+        pos++;
+        while (p[pos % 6] != *s)
+            pos++;
+    }
+        
+    printf("%ld\n", pos);
 }
 ```
 
@@ -30,24 +30,24 @@ At 6:07:54, that returned the correct answer in one try.
 ```c
 void solve2()
 {
-	int counts[6];
-	for (int i = 0; i < 6; i++)
-	{
-		counts[i] = 0;
-		for (char *s = d[0]; *s != '\0'; s++)
-			if (*s == "rvbgyo"[i])
-				counts[i]++;
-	}
-	
-	long pos = counts[0] * 6;
-	int last = 0;
-	for (int i = 1; i < 6; i++)
-		if (counts[i] != 0)
-		{
-			pos = (6 - (i - last)) + 6 * (counts[i] - 1);
-			last = i;
-		}
-	printf("%ld\n", pos);
+    int counts[6];
+    for (int i = 0; i < 6; i++)
+    {
+        counts[i] = 0;
+        for (char *s = d[0]; *s != '\0'; s++)
+            if (*s == "rvbgyo"[i])
+                counts[i]++;
+    }
+    
+    long pos = counts[0] * 6;
+    int last = 0;
+    for (int i = 1; i < 6; i++)
+        if (counts[i] != 0)
+        {
+            pos = (6 - (i - last)) + 6 * (counts[i] - 1);
+            last = i;
+        }
+    printf("%ld\n", pos);
 }
 ```
 
@@ -56,24 +56,24 @@ At 6:28 that returns a lower number;
 ```c
 void solve2()
 {
-	int counts[6];
-	for (int i = 0; i < 6; i++)
-	{
-		counts[i] = 0;
-		for (char *s = d[0]; *s != '\0'; s++)
-			if (*s == "rvbgyo"[i])
-				counts[i]++;
-	}
-	
-	long pos = counts[0] * 6;
-	int last = 0;
-	for (int i = 1; i < 6; i++)
-		if (counts[i] != 0)
-		{
-			pos += (6 - (i - last)) + 6 * (counts[i] - 1);
-			last = i;
-		}
-	printf("%ld\n", pos);
+    int counts[6];
+    for (int i = 0; i < 6; i++)
+    {
+        counts[i] = 0;
+        for (char *s = d[0]; *s != '\0'; s++)
+            if (*s == "rvbgyo"[i])
+                counts[i]++;
+    }
+    
+    long pos = counts[0] * 6;
+    int last = 0;
+    for (int i = 1; i < 6; i++)
+        if (counts[i] != 0)
+        {
+            pos += (6 - (i - last)) + 6 * (counts[i] - 1);
+            last = i;
+        }
+    printf("%ld\n", pos);
 }
 ```
 
@@ -88,16 +88,16 @@ After some puzzling, I found that the `solve2` could be simplified into:
 ```c
 void solve2()
 {
-	long pos = 0;
-	int last = 0;
-	for (int i = 0; i < 6; i++)
-		for (char *s = d[0]; *s != '\0'; s++)
-			if (*s == "rvbgyo"[i])
-			{
-				pos += 6 - (i - last);
-				last = i;
-			}
-	printf("%ld\n", pos);
+    long pos = 0;
+    int last = 0;
+    for (int i = 0; i < 6; i++)
+        for (char *s = d[0]; *s != '\0'; s++)
+            if (*s == "rvbgyo"[i])
+            {
+                pos += 6 - (i - last);
+                last = i;
+            }
+    printf("%ld\n", pos);
 }
 ```
 
@@ -115,55 +115,55 @@ char min_perm[7];
 
 void solve2()
 {
-	...
-	
-	char perm[7] = "rvbgyo";
-	permutations(perm, 0);
+    ...
+    
+    char perm[7] = "rvbgyo";
+    permutations(perm, 0);
 
-	printf("\n%s %d\n", min_perm, min);	
-	printf("%s %d\n", max_perm, max);	
+    printf("\n%s %d\n", min_perm, min);    
+    printf("%s %d\n", max_perm, max);    
 }
 
 void permutations(char *perm, int s)
 {
-	if (s == 5)
-	{
-		long pos = 0;
-		
-		for (char *s = d[0]; *s != '\0'; s++)
-		{
-			pos++;
-			while (perm[pos % 6] != *s)
-				pos++;
-		}
-			
-		printf("%s %ld\n", perm, pos);
-		if (pos > max)
-		{
-			max = pos;
-			strcpy(max_perm, perm);
-		}
-		if (pos < min)
-		{
-			min = pos;
-			strcpy(min_perm, perm);
-		}
-	}
-	else
-	{
-		char h1 = perm[s];
-		for (int i = s + 1; i < 6; i++)
-		{
-			char h2 = perm[i];
-			perm[s] = h2;
-			perm[i] = h1;
-			
-			permutations(perm, s + 1);
-			
-			perm[i] = h2;
-		}
-		perm[s] = h1;
-	}
+    if (s == 5)
+    {
+        long pos = 0;
+        
+        for (char *s = d[0]; *s != '\0'; s++)
+        {
+            pos++;
+            while (perm[pos % 6] != *s)
+                pos++;
+        }
+            
+        printf("%s %ld\n", perm, pos);
+        if (pos > max)
+        {
+            max = pos;
+            strcpy(max_perm, perm);
+        }
+        if (pos < min)
+        {
+            min = pos;
+            strcpy(min_perm, perm);
+        }
+    }
+    else
+    {
+        char h1 = perm[s];
+        for (int i = s + 1; i < 6; i++)
+        {
+            char h2 = perm[i];
+            perm[s] = h2;
+            perm[i] = h1;
+            
+            permutations(perm, s + 1);
+            
+            perm[i] = h2;
+        }
+        perm[s] = h1;
+    }
 }
 
 ```

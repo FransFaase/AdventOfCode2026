@@ -40,6 +40,9 @@ int n;
 int m;
 #line 76 "Day03.md"
 bool use_sample =FALSE ;
+#line 173 "Day03.md"
+int add[141][141];
+int used[141][141];
 
 // *** function forward declarations ***
 
@@ -144,7 +147,103 @@ int main(int argc, char *argv[])
     read_input(argv[0] + len - 2);
 
     solve1();
-    solve2();}
+    solve2();
+#line 179 "Day03.md"
+    for( int steps =0;  steps < 100; steps++)
+    {
+        for( int i =0;  i < n; i++)
+            for( int j =0;  j < m; j++)
+                add[i][j] = 0;
+
+
+        for( int i =0;  i < n; i++)
+            for( int j =0;  j < m; j++)
+                for( int k =1;  i + k < n && j + k < m; k++)
+                    for( int l =0;  l < k; l++)
+                        if( (d[i+l][j] == '#') + (d[i+k][j+l] == '#') + (d[i+k-l][j+k] == '#') + (d[i][j+k-l] == '#') == 3)
+                        {
+                            add[i+l][j]++;
+                            add[i+k][j+l]++;
+                            add[i+k-l][j+k]++;
+                            add[i][j+k-l]++;}
+
+
+        int highest =0 ;
+        int nr_highest =0 ;
+        for( int i =0;  i < n; i++)
+            for( int j =0;  j < m; j++)
+                if( d[i][j] == '.' && add[i][j] >= highest)
+                {
+                    if( add[i][j] > highest)
+                    {
+                        highest = add[i][j];
+                        nr_highest = 1;}
+
+                    else
+                        nr_highest++
+#line 209 "Day03.md"
+                    ;}
+
+
+        printf("highest = %d, nr = %d\n", highest, nr_highest);
+
+
+        int best_add_i =- 1;
+        int best_add_j =- 1;
+        int best_remove_i =- 1;
+        int best_remove_j =- 1;
+        int improvement =0 ;
+
+        for( int it =0;  it < n; it++)
+            for( int jt =0;  jt < m; jt++)
+                if( d[it][jt] == '.' && add[it][jt] == highest)
+                {
+
+                    d[it][jt] = '#';
+
+                    for( int i =0;  i < n; i++)
+                        for( int j =0;  j < m; j++)
+                            add[i][j] = 0;
+
+
+                    for( int i =0;  i < n; i++)
+                        for( int j =0;  j < m; j++)
+                            for( int k =1;  i + k < n && j + k < m; k++)
+                                for( int l =0;  l < k; l++)
+                                    if( d[i+l][j] == '#' && d[i+k][j+l] == '#' && d[i+k-l][j+k] == '#'&& d[i][j+k-l] == '#')
+                                    {
+                                        used[i+l][j]++;
+                                        used[i+k][j+l]++;
+                                        used[i+k-l][j+k]++;
+                                        used[i][j+k-l]++;}
+
+                    int removable =0 ;
+                    int rem_i, rem_j;
+                    for( int i =0;  i < n; i++)
+                        for( int j =0;  j < m; j++)
+                            if( d[i][j] == '#' && used[i][j] == 0)
+                            {
+                                removable++;
+                                rem_i = i;
+                                rem_j = j;}
+
+                    if( removable > improvement)
+                    {
+                        best_add_i = it;
+                        best_add_j = jt;
+                        best_remove_i = rem_i;
+                        best_remove_j = rem_j;
+                        improvement = removable;}}
+
+
+        if( improvement == 0)
+            break;
+
+        printf("move %d,%d to %d,%d\n", best_remove_i, best_remove_j, best_add_i, best_add_j);
+        d[best_remove_i][best_remove_j] = '.';
+        d[best_add_i][best_add_j] = '#';
+
+        solve2();}}
 #line 112 "Std.md"
 bool is_digit(char c) { return '0' <= c && c <= '9';}
 
