@@ -143,6 +143,25 @@ void solve2()
 
 ```
 
+### Improvement
+
+Based on animation I saw, I realized that there is a nice way to extend
+the first part into the the second part (without having the use the `dd`
+function), but with a small performance penalty:
+
+```c
+void solve2()
+{
+	long count = 0;
+	for (int i = 0; i < n; i++)
+		for (int j = 0; j < m; j++)
+			for (int k = 1; i + k < n && j + k < m; k++)
+				for (int l = 0; l < k; l++)
+					if (d[i+l][j] == '#' && d[i+k][j+l] == '#' && d[i+k-l][j+k] == '#' && d[i][j+k-l] == '#')
+						count++;
+	printf("%ld\n", count);
+}
+```
 
 ### Executing this page
 

@@ -67,7 +67,7 @@ int num_t_sign(num_t a);
 char *copy_str(char *s);
 #line 78 "Day03.md"
 void solve1();
-#line 131 "Day03.md"
+#line 153 "Day03.md"
 void solve2();
 
 // *** functions ***
@@ -196,17 +196,16 @@ void solve1()
                         count++;}
 
     printf("%ld\n", count);}
-#line 131 "Day03.md"
+#line 153 "Day03.md"
 void solve2()
 {
     long count =0 ;
     for( int i =0;  i < n; i++)
         for( int j =0;  j < m; j++)
-            if( d[i][j] == '#')
-                for( int k =1;  i + k < n && j + k < m; k++)
-                    for( int l =0;  j + l < m; l++)
-                        if( dd(i+k, j+l) == '#' && dd(i-l, j+k) == '#' && dd(i+k-l, j+k+l) == '#')
-                            count++;
+            for( int k =1;  i + k < n && j + k < m; k++)
+                for( int l =0;  l < k; l++)
+                    if( d[i+l][j] == '#' && d[i+k][j+l] == '#' && d[i+k-l][j+k] == '#' && d[i][j+k-l] == '#')
+                        count++;
     printf("%ld\n", count);}
 
 // *** others ***
