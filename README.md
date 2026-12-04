@@ -52,6 +52,15 @@ an earlier location than the actual location of the syntax error.
 
 See further [Day 3](Day03.md) and [day03.c](day03.c).
 
+### Friday, December 4, 2026
+
+I had set my alarm at 5:40 and started at 6:00 with the puzzle. I did the
+first part in two tries only because I mixed up two (one letter) variable
+names, which required one character to be changed. The second part was
+rather simple.
+
+See further [Day 4](Day04.md) and [day04.c](day04.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -62,6 +71,7 @@ Day   -Part 1-   -Part 2-   -Gold-  -Silver-
   1   00:19:40   00:23:15     4102       249    (at 6:41)
   2   00:07:54   00:29:29     1844      1721
   3   00:20:23   00:43:48     1813      2207
+  4   00:18:00   00:24:54     1050       271
 
 ```
  
