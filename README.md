@@ -61,6 +61,16 @@ rather simple.
 
 See further [Day 4](Day04.md) and [day04.c](day04.c).
 
+### Saturday, December 5, 2026
+
+I had set my alarm at 5:40 and started at 6:00 with the puzzle. I decided
+to not hurry too much with this puzzle and try to write 'solid' code.
+Nevertheless, I made some small mistakes and did not understand the
+question correctly at first. But I am happy that I sill finished both
+puzzles within an hour.
+
+See further [Day 4](Day04.md) and [day04.c](day04.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -72,6 +82,7 @@ Day   -Part 1-   -Part 2-   -Gold-  -Silver-
   2   00:07:54   00:29:29     1844      1721
   3   00:20:23   00:43:48     1813      2207
   4   00:18:00   00:24:54     1050       271
+  5   00:46:57   00:56:36     1855       689
 
 ```
  
