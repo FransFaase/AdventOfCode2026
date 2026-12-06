@@ -71,7 +71,7 @@ puzzles within an hour.
 
 See further [Day 5](Day05.md) and [day05.c](day05.c).
 
-### Sunday, December 5, 2026
+### Sunday, December 6, 2026
 
 I had set my alarm at 5:40 and started at 6:00 with the puzzle. Took
 me quite some time to finish the first part of the puzzle. I had the
