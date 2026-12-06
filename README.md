@@ -69,7 +69,7 @@ Nevertheless, I made some small mistakes and did not understand the
 question correctly at first. But I am happy that I sill finished both
 puzzles within an hour.
 
-See further [Day 4](Day04.md) and [day04.c](day04.c).
+See further [Day 5](Day05.md) and [day05.c](day05.c).
 
 ### Sunday, December 5, 2026
 
@@ -85,7 +85,7 @@ orientation (one of eight). Afterwards, I spend some time on implementing
 a simpler solution for the first part and to implement the second part
 for any orientation.
 
-See further [Day 4](Day04.md) and [day04.c](day04.c).
+See further [Day 6](Day06.md) and [day06.c](day06.c).
 
 ### Personal stats
 
