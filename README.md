@@ -71,6 +71,22 @@ puzzles within an hour.
 
 See further [Day 4](Day04.md) and [day04.c](day04.c).
 
+### Sunday, December 5, 2026
+
+I had set my alarm at 5:40 and started at 6:00 with the puzzle. Took
+me quite some time to finish the first part of the puzzle. I had the
+algorithm correctly to fill the square, but as usual the details took
+some time. (Also I mistook the direction to be directional, which after
+I finished both puzzles, was explicitly stated as not being the case.
+I realized that it was not relevant for the first part of the puzzle,
+but considered that it might be for the second part.) I had a bit of
+luck with the second part, because my square was already in the right
+orientation (one of eight). Afterwards, I spend some time on implementing
+a simpler solution for the first part and to implement the second part
+for any orientation.
+
+See further [Day 4](Day04.md) and [day04.c](day04.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -83,6 +99,6 @@ Day   -Part 1-   -Part 2-   -Gold-  -Silver-
   3   00:20:23   00:43:48     1813      2207
   4   00:18:00   00:24:54     1050       271
   5   00:46:57   00:56:36     1855       689
-
+  6   01:34:47   01:56:38     1674      1912
 ```
  
