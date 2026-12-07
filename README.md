@@ -87,6 +87,18 @@ for any orientation.
 
 See further [Day 6](Day06.md) and [day06.c](day06.c).
 
+### Monday, December 7, 2026
+
+I had set my alarm at 5:40 and started at 6:02 with the puzzle.
+I finished the first part without much problems with a recursive
+solution. The rest of the day, I spend working on part two, first
+trying to avoid having to implement solving a set of linear equations.
+But in the end, I had to resort to it. Took me a long time to get it
+implemented correctly from scratch. Maybe I should add it to my
+standard library or learn it by heart before the start.
+
+See further [Day 7](Day07.md) and [day07.c](day07.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -100,5 +112,6 @@ Day   -Part 1-   -Part 2-   -Gold-  -Silver-
   4   00:18:00   00:24:54     1050       271
   5   00:46:57   00:56:36     1855       689
   6   01:34:47   01:56:38     1674      1912
+  7   00:40:54   16:18:23     7343     10496
 ```
  
