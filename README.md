@@ -99,6 +99,16 @@ standard library or learn it by heart before the start.
 
 See further [Day 7](Day07.md) and [day07.c](day07.c).
 
+### Tuesday, December 8, 2026
+
+I had set my alarm at 5:40 and started at 6:00 with the puzzle.
+When I read the puzzle, I already got a some idea about the second
+part of the puzzle and it proved to be correct, except that the
+offset was a bit bigger than I had in mind. Figuring out the function
+took some time. But I am happy to have finished within two hours.
+
+See further [Day 8](Day08.md) and [day08.c](day08.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -113,5 +123,6 @@ Day   -Part 1-   -Part 2-   -Gold-  -Silver-
   5   00:46:57   00:56:36     1855       689
   6   01:34:47   01:56:38     1674      1912
   7   00:40:54   16:18:23     7343     10496
+  8   00:38:09   01:53:30     2262      2671
 ```
  
