@@ -400,6 +400,68 @@ bool use_sample = FALSE;
 
 At 7:53:36, I submitted the correct answer.
 
+### After
+
+There is probably a faster method for calculating the reverse triangle number function.
+In my solution, I am just iterating from the start to determine the reverse functino.
+The formula for the triangle number is `n(n+1)/2`. If we make this equal to `x` than
+we get the expression `(sqrt(8x + 1) - 1)/2`. Because we working with integers, we want
+to have the floor of the square root. For this we can use the integer square root,
+which can be calculated with 
+[a simple algorithm](https://en.wikipedia.org/wiki/Square_root_algorithms#Binary_numeral_system_.28base_2.29),
+which can be implements in C with:
+
+```c
+num_t isqrt(num_t v)
+{
+	num_t d = 1;
+	while (v >= d)
+		d <<= 2;
+	d >>= 2;
+	
+	num_t result = 0;
+	for (; d != 0; d >>= 2)
+	{
+		if (v >= result + d)
+		{
+			v -= result + d;
+			result += 2*d;
+		}
+		result >>= 1;
+	}
+	return result;
+}
+```
+
+And with this (after some fiddling), I arrived at a much faster solution for the second part:
+
+```c
+void solve2()
+{
+    printf("\n");
+
+    strcpy(passw, strstr(d[0], ": ") + 2);
+    char *s = strstr(d[1], ": ") + 2;
+    num_t start = parse_number(&s) + 100000000000000L;
+    s = strstr(d[2], ": ") + 2;
+    num_t length = parse_number(&s);
+    num_t passw_len = strlen(passw);
+
+    for (num_t i = 0; i < length; i++)
+    {
+        num_t j = start + i - 1;
+        while (j >= passw_len)
+        {
+            num_t s = (isqrt(8*(j - passw_len) + 1) - 1)/2;
+            num_t p = passw_len + s*(s + 1)/2;
+            j = 2 * s - (j - p);
+        }
+        printf("%c", passw[j]);
+    }
+    printf("\n");
+}
+```
+
 ### Executing this page
 
 The command to process this markdown file, is:

@@ -71,8 +71,10 @@ int num_t_sign(num_t a);
 char *copy_str(char *s);
 #line 225 "Day08.md"
 void solve1();
-#line 359 "Day08.md"
+#line 439 "Day08.md"
 void solve2();
+#line 415 "Day08.md"
+num_t isqrt(num_t v);
 
 // *** functions ***
 
@@ -212,7 +214,7 @@ void solve1()
     for( int a =0;  a < length; a++)
         printf("%c", passw[start - 1 + a]);
     printf("\n");}
-#line 359 "Day08.md"
+#line 439 "Day08.md"
 void solve2()
 {
     printf("\n");
@@ -223,28 +225,37 @@ void solve2()
     s = strstr(d[2], ": ") + 2;
     num_t length = parse_number(&s);
     num_t passw_len = strlen(passw);
-    printf("'%s' %lld %lld %lld\n", passw, passw_len, start, length);
 
     for( num_t i =0;  i < length; i++)
     {
         num_t j = start + i-  1;
-
-        num_t j2 =j ;
-        while( j2 >= passw_len)
+        while( j >= passw_len)
         {
-            num_t s =1 ;
-            num_t p =passw_len ;
-            while( p + s <= j2)
-            {
-                p += s;
-                s++;}
+            num_t s = (isqrt(8*(j - passw_len) + 1) - 1)/2;
+            num_t p = passw_len+  s*(s + 1)/2;
+            j = 2 * s - (j - p);}
 
-
-            j2 = 2 * s - (j2 - p) - 2;}
-
-
-        printf("%c", passw[j2]);}
+        printf("%c", passw[j]);}
 
     printf("\n");}
+#line 415 "Day08.md"
+num_t isqrt(num_t v)
+{
+    num_t d =1 ;
+    while( v >= d)
+        d <<= 2;
+    d >>= 2;
+
+    num_t result =0 ;
+    for(;  d != 0; d >>= 2)
+    {
+        if( v >= result + d)
+        {
+            v -= result + d;
+            result += 2*d;}
+
+        result >>= 1;}
+
+    return result;}
 
 // *** others ***
