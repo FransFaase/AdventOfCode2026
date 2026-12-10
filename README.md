@@ -119,6 +119,20 @@ it took me some time to get the code right.
 
 See further [Day 9](Day09.md) and [day09.c](day09.c).
 
+### Thursday, December 10, 2026
+
+I woke up a before 5:40 (not sleeping well due to a cold and
+getting a fit of sneezing) and started at 6:00 with the puzzle.
+The first part already took just over an hour and I was already
+somehow expecting what was going to be part two. I managed to
+get some search algorithm working, but it did not find the
+minimum distances for the sample input. I decided to take a
+break. In the evening, I made some small changes and it worked,
+but took more than five minutes to solve everything. I guess
+there might be some more optimizations.
+
+See further [Day 10](Day10.md) and [day10.c](day10.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -135,5 +149,6 @@ Day   -Part 1-   -Part 2-   -Gold-  -Silver-
   7   00:40:54   16:18:23     7343     10496
   8   00:38:09   01:53:30     2262      2671
   9   01:27:57   12:32:37     3643      5205
+ 10   01:00:55   13:29:56     4522      4037
 ```
  
