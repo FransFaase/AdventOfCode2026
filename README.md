@@ -133,6 +133,15 @@ there might be some more optimizations.
 
 See further [Day 10](Day10.md) and [day10.c](day10.c).
 
+### Friday, December 11, 2026
+
+I woke up early (as the cold was still troubling me) and started
+at 6:00 with the puzzle. The first part was easy. The second
+took me a bit longer. Again implementing a function to merge
+ranges.
+
+See further [Day 11](Day11.md) and [day11.c](day11.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -150,5 +159,6 @@ Day   -Part 1-   -Part 2-   -Gold-  -Silver-
   8   00:38:09   01:53:30     2262      2671
   9   01:27:57   12:32:37     3643      5205
  10   01:00:55   13:29:56     4522      4037
+ 11   00:18:41   06:46:22     2797      4588
 ```
  
