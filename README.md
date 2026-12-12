@@ -142,6 +142,18 @@ ranges.
 
 See further [Day 11](Day11.md) and [day11.c](day11.c).
 
+### Saturday, December 12, 2026
+
+I woke up at 5:40 early and started at 6:00 with the puzzle. It
+first took me some time to understand what was requested, but from
+there on, I worked in small steps to find the answer. Around 9:00, I
+had to take a break to tend to other responsibilities. Around 13:00,
+I continued and at 14:20:46, I submitted the correct answer. I felt
+that this puzzle was a bit harder than the usual last day puzzles.
+Still I think it was a nice puzzle.
+
+See further [Day 12](Day12.md) and [day12.c](day12.c).
+
 ### Personal stats
 
 The columns 'Gold' and 'Silver' contain the numbers from the [Stats](https://adventofcode.com/2026/stats)
@@ -160,5 +172,6 @@ Day   -Part 1-   -Part 2-   -Gold-  -Silver-
   9   01:27:57   12:32:37     3643      5205
  10   01:00:55   13:29:56     4522      4037
  11   00:18:41   06:46:22     2797      4588
+ 12   08:20:46   08:20:54     1994       183
 ```
  
