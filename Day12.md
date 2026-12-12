@@ -558,7 +558,7 @@ I have some other responsibilties to care for now.
 
 At 13:05, I continued.
 
-```
+```c
 void solve1()
 {
 	int size = strlen(d[2]);
@@ -748,7 +748,7 @@ void solve1()
 
 At 13:58, there seems to some one off error somewhere.
 
-```
+```c
 void solve1()
 {
 	int size = strlen(d[2]);

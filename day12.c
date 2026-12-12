@@ -38,8 +38,8 @@ typedef char *char_p;
 char **d;
 int n;
 int m;
-#line 514 "Day12.md"
-bool use_sample =TRUE ;
+#line 916 "Day12.md"
+bool use_sample =FALSE ;
 #line 71 "Day12.md"
 num_t mundane[40][4][4];
 
@@ -67,7 +67,7 @@ num_t num_t_abs(num_t a);
 int num_t_sign(num_t a);
 #line 153 "Std.md"
 char *copy_str(char *s);
-#line 363 "Day12.md"
+#line 752 "Day12.md"
 void solve1();
 #line 926 "Day12.md"
 void solve2();
@@ -183,7 +183,7 @@ char *copy_str(char *s)
     char *r =( char*)malloc(strlen(s) + 1);
     strcpy(r, s);
     return r;}
-#line 363 "Day12.md"
+#line 752 "Day12.md"
 void solve1()
 {
     int size = strlen(d[2]);
@@ -216,8 +216,8 @@ void solve1()
             int offset = 3 + size+  r * h;
             for( int x =0;  x < size; x++)
                 for( int y =0;  y < size; y++)
-                    field[x+1][y+1] = d[offset + x][y];
-#line 403 "Day12.md"
+                    field[x+1][y+1] = d[offset + y][x];
+
             if( k == 0) dist[1][1 + size/2] = 0;
             if( k == 1) dist[size][1 + size/2] = 0;
             if( k == 2) dist[1 + size/2][1] = 0;
@@ -253,82 +253,92 @@ void solve1()
         printf("\n");}
 
 
-    for( int room_nr =0;  room_nr < nr_rooms; room_nr++)
+    num_t cur[40][4][4];
+    for( int r =0;   r < nr_rooms; r++)
+        for( int i =0;  i < 4; i++)
+            for( int j =0;  j < 4; j++)
+                cur[r][i][j] = mundane[r][i][j] >= 10000 ? -1:  mundane[r][i][j] - 1;
+
+    for( int r =0;   r < nr_rooms; r++)
+    {
+        for( int i =0;  i < 4; i++)
+        {
+            for( int j =0;  j < 4; j++)
+                printf("%3lld", cur[r][i][j]);
+            printf("\n");}
+
+        printf("\n");}
+
+
+    for( int loop =0;  loop <= 8; loop++)
     {
         printf("----\n");
+        printf("loop = %d\n", loop);
 
-        int l = size/2;
-        {
-            int dh[22][22];
-            int dv[22][22];
-            for( int x =0;  x < 22; x++)
-                for( int y =0;  y < 22; y++)
-                    dh[x][y] = dv[x][y] = 10000;
-            dh[0][l] = 0;
+        num_t next[40][4][4];
 
-            for( bool more =TRUE;  more;)
+        for( int r =0;  r < nr_rooms; r++)
+            for( int k =0;  k < 4; k++)
             {
-                more = FALSE;
-                for( int y =0;  y < size; y++)
-                    for( int x =0;  x < size; x++)
-                    {
-                        int or = lookup[(int)d[h * room_nr + 2 + y][x]];
-                        for( int f =0;  f < 4; f++)
-                            for( int t =0;  t < 4; t++)
-                                if( f != t)
-                                {
-                                    if( mundane[or][t][f] < 10000)
-                                    {
-                                        int *df = f == 2?  &dv[x][y]:
-                                                  f == 3 ? &dv[x][y+1]:
-                                                  f == 0 ? &dh[x][y]:
-                                                           &dh[x+1][y];
-                                        int *dt = t == 2?  &dv[x][y]:
-                                                  t == 3 ? &dv[x][y+1]:
-                                                  t == 0 ? &dh[x][y]:
-                                                           &dh[x+1][y];
-                                        if( *df + mundane[or][t][f] < *dt)
-                                        {
-                                            more = TRUE;
-                                            *dt = mundane[or][t][f] + *df;}}}}}
-#line 482 "Day12.md"
-            for( int x =0;  x < size; x++)
-                if( dv[x][0] == 10000)
-                    printf("          ");
-                else
-                    printf("     %3d  ", dv[x][0])
-#line 485 "Day12.md"
-                ;
+                num_t dh[22][22];
+                num_t dv[22][22];
+                for( int x =0;  x < 22; x++)
+                    for( int y =0;  y < 22; y++)
+                        dh[x][y] = dv[x][y] = -1;
+                if( k == 0) dh[0][size/2] = 0;
+                if( k == 1) dh[size][size/2] = 0;
+                if( k == 2) dv[size/2][0] = 0;
+                if( k == 3) dv[size/2][size] = 0;
 
-            printf("\n");
-            for( int y =0;  y < size; y++)
-            {
-                for( int x =0;  x < size; x++)
+                for( bool more =TRUE;  more;)
                 {
-                    if( dh[x][y] == 10000)
-                        printf("     ");
-                    else
-                        printf("%3d  ", dh[x][y])
-#line 494 "Day12.md"
-                    ;
+                    more = FALSE;
+                    for( int y =0;  y < size; y++)
+                        for( int x =0;  x < size; x++)
+                        {
+                            int or = lookup[(int)d[h * r + 2 + y][x]];
+                            for( int f =0;  f < 4; f++)
+                            {
+                                num_t *df = f == 0?  &dh[x][y]:
+                                            f == 1 ? &dh[x+1][y]:
+                                            f == 2 ? &dv[x][y]:
+                                                     &dv[x][y+1];
+                                if( *df != -1)
+                                    for( int t =0;  t < 4; t++)
+                                        if( f != t)
+                                        {
+                                            num_t *dt = t == 0?  &dh[x][y]:
+                                                        t == 1 ? &dh[x+1][y]:
+                                                        t == 2 ? &dv[x][y]:
+                                                                 &dv[x][y+1];
+                                            num_t v = cur[or][t][f];
+                                            if( v != -1 && (*dt == -1 || v + *df + 1 < *dt))
+                                            {
+                                                more = TRUE;
+                                                *dt = v + *df + 1;}}}}}
+#line 889 "Day12.md"
+                next[r][k][0] = dh[0][size/2];
+                next[r][k][1] = dh[size][size/2];
+                next[r][k][2] = dv[size/2][0];
+                next[r][k][3] = dv[size/2][size];}
 
-                    printf("  %c  ", d[h * room_nr + 2 + y][x]);}
+        for( int r =0;   r < nr_rooms; r++)
+            for( int i =0;  i < 4; i++)
+                for( int j =0;  j < 4; j++)
+                    cur[r][i][j] = next[r][i][j] == -1 ? -1:  next[r][i][j] - 1;
 
-                if( dh[size][y] == 10000)
-                    printf("     ");
-                else printf("%3d  ", dh[size][y]);
-                printf("\n");
-                for( int x =0;  x < size; x++)
-                    if( dv[x][y+1] == 10000)
-                        printf("          ");
-                    else
-                        printf("     %3d  ", dv[x][y+1])
-#line 505 "Day12.md"
-                    ;
-
+        for( int r =0;   r < nr_rooms; r++)
+        {
+            for( int i =0;  i < 4; i++)
+            {
+                for( int j =0;  j < 4; j++)
+                    printf(" %lld", cur[r][i][j]);
                 printf("\n");}
 
-            printf("\n");}}}
+            printf("\n");}}
+#line 912 "Day12.md"
+    int t_r = lookup['T'];
+    printf("\n%lld\n", cur[t_r][0][1]);}
 #line 926 "Day12.md"
 void solve2()
 {}
