@@ -879,6 +879,16 @@ bool use_sample = FALSE;
 At 19:29:56, I submitted the correct answer with the above code.
 The execution time was 5m7,467s.
 
+### After
+
+I want to make some attempts to make the second part a bit faster.
+
+I first attempted to create a stronger heuristic function by not just
+calculating the distance, but also the minimal number of movements
+that have to be made to arrive at a position. But the idea did not
+have a positive effect. For some cases it even increased the
+execution time.
+
 
 ### Executing this page
 
