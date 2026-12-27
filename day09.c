@@ -17,6 +17,9 @@
 #line 17 "Std.md"
 #define FALSE 0
 #define TRUE 1
+#line 1015 "Day09.md"
+#define WALL 0
+#define UNDEFINED -1
 
 // *** enum declarations ***
 
@@ -42,8 +45,10 @@ int m;
 bool use_sample =FALSE ;
 #line 354 "Day09.md"
 int v[141][140];
-int matched[140*140/4];
+int matched[140*140];
 int next =0 ;
+#line 1144 "Day09.md"
+int next_comp =1 ;
 
 // *** function forward declarations ***
 
@@ -73,12 +78,28 @@ char *copy_str(char *s);
 void solve1();
 #line 790 "Day09.md"
 void find(int i, int j, int vl);
-#line 574 "Day09.md"
-void solve2();
+#line 1210 "Day09.md"
+void solve2(void);
 #line 358 "Day09.md"
 int resolve(int i);
 #line 365 "Day09.md"
 void calculate();
+#line 1018 "Day09.md"
+int v_above(int i, int j);
+#line 1030 "Day09.md"
+int v_below(int i, int j);
+#line 1042 "Day09.md"
+int v_left(int i, int j);
+#line 1054 "Day09.md"
+int v_right(int i, int j);
+#line 1066 "Day09.md"
+int get_v(int i, int j);
+#line 1176 "Day09.md"
+void init_v(void);
+#line 1146 "Day09.md"
+int connect(int a, int b);
+#line 1161 "Day09.md"
+void place(int i, int j, char t);
 
 // *** functions ***
 
@@ -419,13 +440,112 @@ void find(int i, int j, int vl)
                     matched[rvl] = rvl;}}}}
 #line 977 "Day09.md"
     d[i][j] = '.';}
-#line 574 "Day09.md"
-void solve2()
+#line 1210 "Day09.md"
+void solve2(void)
 {
-    printf("---\n");
-    for( int j =0;  j < m; j++)
-        v[0][j] = -1;
-    find(-1, m-1, -1);}
+    init_v();
+
+    for( bool more =TRUE;  more;)
+    {
+        more = FALSE;
+
+        for( int i =0;  i < n; i++)
+            for( int j =0;  j < m; j++)
+                if( d[i][j] == '.')
+                {
+                    int a = v_above(i, j);
+                    int r = v_right(i, j);
+                    int b = v_below(i, j);
+                    int l = v_left(i, j);
+                    char t ='.' ;
+                         if( (a == WALL && l == WALL) || (r > WALL && b > WALL)) t = 'F';
+                    else if( (a == WALL && r == WALL) || (b > WALL && l > WALL)) t = '7';
+                    else if( (r == WALL && b == WALL) || (a > WALL && l > WALL)) t = 'J';
+                    else if( (b == WALL && l == WALL) || (a > WALL && r > WALL)) t = 'L';
+                    else if( (a == WALL && b == WALL) || (r > WALL && l > WALL)) t = '-';
+                    else if( (r == WALL && l == WALL) || (a > WALL && b > WALL)) t = '|';
+                    else if( a == WALL || r == WALL || b == WALL || l == WALL)
+                    {
+                        int con1 =0 ;
+                        int defined_value =0 ;
+                        int nr_defined =0 ;
+                        int undefined[3];
+                        int nr_undefined =0 ;
+                        for( int d =0;  d < 4; d++)
+                        {
+                            int value = d == 0?  a:  d == 1 ? r:  d == 2 ? b:  l;
+                            if( value == UNDEFINED)
+                                undefined[nr_undefined++] = d;
+                            else if( value != WALL)
+                            {
+                                nr_defined++;
+                                con1 = d;
+                                defined_value = value;}}
+
+
+                        if( nr_defined == 1 && nr_undefined == 2)
+                        {
+                            for( int k =0;  k < 2; k++)
+                            {
+                                int d = undefined[k];
+                                int i2 = i+  (d == 0 ? -1:  d == 2 ? 1:  0);
+                                int j2 = j+  (d == 1 ? 1:  d == 3 ? -1:  0);
+                                if(    v_above(i2, j2) == defined_value
+                                    || v_right(i2, j2) == defined_value
+                                    || v_below(i2, j2) == defined_value
+                                    || v_left(i2, j2) == defined_value)
+                                {
+                                    int con2 = undefined[1 - k];
+                                    if( con2 < con1) { int h =con2 ; con2 = con1; con1 = h;}
+                                    t =    con1 == 0 ? (con2 == 1 ? 'L':  con2 == 2 ? '|':  'J'):
+                                           con1 == 1 ? (con2 == 2 ? 'F':  '-'):
+                                           '7'
+#line 1266 "Day09.md"
+                                    ;
+
+
+                                    break;}}}}
+#line 1274 "Day09.md"
+                    if( t != '.')
+                    {
+                        printf("%d,%d=%c ", i, j, t);
+                        more = TRUE;
+                        place(i, j, t);}}
+
+
+        printf("\npass\n");}
+
+
+    printf("\n\n");
+    for( int i =0;  i < n; i++)
+    {
+        for( int j =0;  j < m; j++)
+            if( d[i][j] == '.')
+                printf(" ");
+            else
+                printf("%c", d[i][j])
+#line 1290 "Day09.md"
+            ;
+
+        printf("\n");}
+
+    printf("\n\n");
+    for( int i =0;  i < n; i++)
+    {
+        for( int j =0;  j < m; j++)
+        {
+            v[i][j] = get_v(i, j);
+            if( v[i][j] == UNDEFINED)
+                printf(".");
+            else if( v[i][j] == WALL)
+                printf("#");
+            else
+                printf("%c", 'a' + v[i][j] % 26)
+#line 1304 "Day09.md"
+            ;}
+
+
+        printf("\n");}}
 #line 358 "Day09.md"
 int resolve(int i)
 {
@@ -475,5 +595,129 @@ void calculate()
 
 
     printf("%lld\n", cost);}
+#line 1018 "Day09.md"
+int v_above(int i, int j)
+{
+    if( i <= 0)
+        return WALL;
+    char c = d[i-1][j];
+    if( c == '.')
+        return UNDEFINED;
+    if( c == '-' || c == 'J' || c == 'L' || c == '#')
+        return WALL;
+    return get_v(i-1, j);}
+
+
+int v_below(int i, int j)
+{
+    if( i+1 >= n)
+        return WALL;
+    char c = d[i+1][j];
+    if( c == '.')
+        return UNDEFINED;
+    if( c == '-' || c == 'F' || c == '7' || c == '#')
+        return WALL;
+    return get_v(i+1, j);}
+
+
+int v_left(int i, int j)
+{
+    if( j <= 0)
+        return WALL;
+    char c = d[i][j-1];
+    if( c == '.')
+        return UNDEFINED;
+    if( c == '|' || c == 'J' || c == '7' || c == '#')
+        return WALL;
+    return get_v(i, j-1);}
+
+
+int v_right(int i, int j)
+{
+    if( j+1 >= m)
+        return WALL;
+    char c = d[i][j+1];
+    if( c == '.')
+        return UNDEFINED;
+    if( c == '|' || c == 'F' || c == 'L' || c == '#')
+        return WALL;
+    return get_v(i, j+1);}
+
+
+int get_v(int i, int j)
+{
+    int value = v[i][j];
+    if( value == UNDEFINED || value == WALL)
+        return value;
+    while( matched[value] != value)
+        value = matched[value];
+    v[i][j] = value;
+    return value;}
+#line 1176 "Day09.md"
+void init_v(void)
+{
+    for( int i =0;  i < 140*140; i++)
+        matched[i] = i;
+
+    for( int i =0;  i < n; i++)
+        for( int j =0;  j < m; j++)
+            v[i][j] = UNDEFINED;
+
+    for( int i =0;  i < n; i++)
+        for( int j =0;  j < m; j++)
+            if( d[i][j] == '.')
+                v[i][j] = UNDEFINED;
+            else if( d[i][j] == '#')
+                v[i][j] = WALL;
+            else
+                place(i, j, d[i][j])
+#line 1191 "Day09.md"
+            ;
+
+
+    for( int i =0;  i < n; i++)
+    {
+        for( int j =0;  j < m; j++)
+        {
+            v[i][j] = get_v(i, j);
+            if( v[i][j] == UNDEFINED)
+                printf(".");
+            else if( v[i][j] == WALL)
+                printf("#");
+            else
+                printf("%c", 'a' + v[i][j] % 26)
+#line 1203 "Day09.md"
+            ;}
+
+
+        printf("\n");}}
+#line 1146 "Day09.md"
+int connect(int a, int b)
+{
+    if( a == UNDEFINED)
+        return b == UNDEFINED ? next_comp++:  b;
+    if( b == UNDEFINED)
+        return a;
+    if( a > b)
+    {
+        matched[a] = b;
+        return b;}
+
+    matched[b] = a;
+    return a;}
+
+
+void place(int i, int j, char t)
+{
+    if( d[i][j] == '.')
+        d[i][j] = t;
+    switch(t)
+    {
+        case 'F': v[i][j] = connect(v_right(i, j), v_below(i, j)); break;
+        case '7': v[i][j] = connect(v_below(i, j),  v_left(i, j)); break;
+        case 'J': v[i][j] = connect(v_above(i, j),  v_left(i, j)); break;
+        case 'L': v[i][j] = connect(v_above(i, j), v_right(i, j)); break;
+        case '|': v[i][j] = connect(v_above(i, j), v_below(i, j)); break;
+        case '-': v[i][j] = connect(v_right(i, j),  v_left(i, j)); break;}}
 
 // *** others ***
