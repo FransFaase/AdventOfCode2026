@@ -530,22 +530,22 @@ void solve2(void)
         printf("\n");}
 
     printf("\n\n");
+    num_t cost =0 ;
     for( int i =0;  i < n; i++)
-    {
         for( int j =0;  j < m; j++)
         {
-            v[i][j] = get_v(i, j);
-            if( v[i][j] == UNDEFINED)
-                printf(".");
-            else if( v[i][j] == WALL)
-                printf("#");
-            else
-                printf("%c", 'a' + v[i][j] % 26)
-#line 1304 "Day09.md"
-            ;}
+            num_t factor = 1 + i+  j * 1000;
+            switch(d[i][j])
+            {
+                case '|': cost += factor *  2; break;
+                case '-': cost += factor *  3; break;
+                case 'F': cost += factor *  5; break;
+                case '7': cost += factor *  7; break;
+                case 'L': cost += factor * 11; break;
+                case 'J': cost += factor * 13; break;}}
 
 
-        printf("\n");}}
+    printf("%lld\n", cost);}
 #line 358 "Day09.md"
 int resolve(int i)
 {
